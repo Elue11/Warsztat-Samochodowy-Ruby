@@ -1,0 +1,36 @@
+<div id="<%= dom_id samochod %>">
+  <p>
+    <strong>Pojazd:</strong>
+    <%= samochod.pojazd.marka %> <%= samochod.pojazd.model %> (<%= samochod.pojazd.rejestracja %>)
+  </p>
+
+  <p>
+    <strong>Usterka:</strong>
+    <%= samochod.usterka %>
+  </p>
+
+  <p>
+    <strong>Data przyjecia:</strong>
+    <%= samochod.data_przyjecia %>
+  </p>
+
+  <p>
+    <strong>Cena:</strong>
+    <%= samochod.cena %> PLN
+  </p>
+
+  <p>
+    <strong>Naprawiony:</strong>
+    <%= samochod.naprawiony ? "TAK" : "NIE" %>
+  </p>
+  
+  <p>
+    <strong>Odebrane:</strong>
+    <%= samochod.odebrane ? "TAK" : "NIE" %>
+  </p>
+
+  <p>
+    <strong>Notatka mechanika:</strong>
+    <%= samochod.notatka %>
+  </p>
+</div>

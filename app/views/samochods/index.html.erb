@@ -1,0 +1,195 @@
+<style>
+    body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+        background: #020024;
+        background: linear-gradient(120deg, rgba(2, 0, 36, 1) 0%, rgba(9, 9, 121, 1) 35%, rgba(0, 212, 255, 1) 100%);
+    }
+
+    .karta {
+        background-color: white;
+        width: 80%;
+        max-width: 700px;
+        padding: 20px;
+        border: 1px solid #999;
+        box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .karta.odebrane {
+        background-color: #e0e0e0;
+        border-color: #666;
+    }
+
+    .sekcja-gorna {
+        display: flex;
+        width: 100%;
+        margin-bottom: 20px;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .sekcja-gorna img {
+        width: 40%;
+        height: auto;
+        object-fit: cover;
+        border: 1px solid black;
+        flex-shrink: 0;
+    }
+
+    .opis {
+        flex-grow: 1;
+        background-color: rgba(255, 255, 255, 0.5);
+        padding: 10px;
+        border: 1px solid #333;
+        text-align: left;
+    }
+
+    .rejestracjaI {
+        display: flex;
+        border: 2px solid black;
+        width: 350px;
+        height: 70px;
+        background-color: white;
+        border-radius: 4px;
+        margin-bottom: 20px;
+    }
+
+    .niebieski {
+        width: 40px;
+        background-color: #003399;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        padding-bottom: 5px;
+        color: white;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .bialy {
+        flex-grow: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .bialy > b {
+        font-size: 36pt;
+        font-family: monospace;
+        margin: 0;
+        letter-spacing: 2px;
+    }
+
+    .notatka {
+        width: 100%;
+        border-top: 2px dashed black;
+        padding-top: 10px;
+        text-align: left;
+    }
+    
+    h3 {
+        margin-top: 0;
+        margin-bottom: 5px;
+        font-size: 1.1em;
+        text-decoration: underline;
+    }
+
+    .przycisk {
+        background-color: #eee;
+        border: 1px solid #ccc;
+        padding: 5px 10px;
+        color: black;
+        margin-right: 5px;
+    }
+
+    .dodaj 
+    {
+        background: white;
+        padding: 15px;
+        width: 100%;
+        max-width: 700px;
+        text-align: center;
+        margin-bottom: 20px;
+        border-radius: 5px;
+    }
+    .nota
+    {
+        background: #f0f8ff;
+        padding: 10px;
+        border: 1px solid #ccc;"
+    }
+</style>
+
+<div class="dodaj">
+    <%= link_to "Dodaj nowe zlecenie", new_samochod_path, style: "font-weight: bold; color: green;" %><br><br>
+    <%= link_to "Lista pojazdow", pojazds_path, style: "font-weight: bold; color: #003399;" %><br><br>
+    <%= link_to "Lista klientow", klients_path, style: "font-weight: bold; color: #003399;" %>
+</div>
+
+<% @samochods.each do |samochod| %>
+    <div class="karta <%= 'odebrane' if samochod.odebrane %>">
+        <h1><%= samochod.pojazd.marka %> <%= samochod.pojazd.model %> (<%= samochod.pojazd.rok %>)</h1>
+        
+        <div class="sekcja-gorna">
+            <%= image_tag obrazek(samochod.pojazd.marka) %>
+            
+            <div class="opis">
+                <h3>Dane klienta:</h3>
+                <p>
+                    Imie: <strong><%= samochod.pojazd.klient.imie %></strong> <br>
+                    Nazwisko: <strong><%= samochod.pojazd.klient.nazwisko %></strong> <br>
+                    Telefon: <strong><%= samochod.pojazd.klient.telefon %></strong> <br>
+                    Data przyjecia: <%= samochod.data_przyjecia %>
+                </p>
+                <h3>Zgloszenie:</h3>
+                <p>
+                    <%= samochod.usterka %>
+                </p>
+            </div>
+        </div>
+
+        <div class="rejestracjaI">
+            <div class="niebieski">PL</div>
+            <div class="bialy">
+                <b><%= samochod.pojazd.rejestracja.to_s.upcase %></b>
+            </div>
+        </div>
+
+        <div class="notatka">
+            <% if samochod.notatka.present? %>
+                <h3>Notatka mechanika:</h3>
+                <p class="nota">
+                    <%= samochod.notatka %>
+                </p>
+            <% end %>
+
+            <h3>Status naprawy i wycena:</h3>
+            <p>
+                <% if samochod.odebrane %>
+                    <span style="color: #333; font-weight: bold;">[Samochod odebrany przez klienta]</span>
+                <% elsif samochod.naprawiony %>
+                    <span style="color: green; font-weight: bold;">[Samochod naprawiony, czeka na odbior]</span>
+                <% else %>
+                    <span style="color: red; font-weight: bold;">[W trakcie naprawy]</span>
+                <% end %>
+                <br><br>
+                Koszt naprawy: <strong><%= samochod.cena %> PLN</strong>
+            </p>
+            
+            <div style="margin-top: 10px;">
+                <%= link_to "Edytuj", edit_samochod_path(samochod), class: "przycisk" %>
+                <%= link_to "Usun", samochod, data: { turbo_method: :delete }, class: "przycisk", style: "color: red;" %>
+            </div>
+        </div>
+    </div>
+<% end %>

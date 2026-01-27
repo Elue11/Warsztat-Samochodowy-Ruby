@@ -1,0 +1,170 @@
+<style>
+    body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+        background: #020024;
+        background: linear-gradient(120deg, rgba(2, 0, 36, 1) 0%, rgba(9, 9, 121, 1) 35%, rgba(0, 212, 255, 1) 100%);
+    }
+
+    .karta {
+        background-color: white;
+        width: 80%;
+        max-width: 700px;
+        padding: 20px;
+        border: 1px solid #999;
+        box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .sekcja-gorna {
+        display: flex;
+        width: 100%;
+        margin-bottom: 20px;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .sekcja-gorna img {
+        width: 40%;
+        height: auto;
+        object-fit: cover;
+        border: 1px solid black;
+        flex-shrink: 0;
+    }
+
+    .opis {
+        flex-grow: 1;
+        background-color: rgba(255, 255, 255, 0.5);
+        padding: 10px;
+        border: 1px solid #333;
+        text-align: left;
+    }
+
+    .rejestracjaI {
+        display: flex;
+        border: 2px solid black;
+        width: 350px;
+        height: 70px;
+        background-color: white;
+        border-radius: 4px;
+        margin-bottom: 20px;
+    }
+
+    .niebieski {
+        width: 40px;
+        background-color: #003399;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        padding-bottom: 5px;
+        color: white;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .bialy {
+        flex-grow: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .bialy > b {
+        font-size: 36pt;
+        font-family: monospace;
+        margin: 0;
+        letter-spacing: 2px;
+    }
+
+    .notatka {
+        width: 100%;
+        border-top: 2px dashed black;
+        padding-top: 10px;
+        text-align: left;
+    }
+    
+    h3 {
+        margin-top: 0;
+        margin-bottom: 5px;
+        font-size: 1.1em;
+        text-decoration: underline;
+    }
+
+    .przycisk {
+        background-color: #eee;
+        border: 1px solid #ccc;
+        padding: 5px 10px;
+        color: black;
+        margin-right: 5px;
+    }
+
+    .dodaj {
+        background: white;
+        padding: 15px;
+        width: 100%;
+        max-width: 700px;
+        text-align: center;
+        margin-bottom: 20px;
+        border-radius: 5px;
+    }
+</style>
+
+<div class="dodaj">
+    <%= link_to "Wróć do listy pojazdów", pojazds_path, style: "font-weight: bold; color: #003399;" %>
+</div>
+
+<div class="karta">
+    <h1>Nowy Pojazd</h1>
+
+    <%= form_with(model: @pojazd, local: true, style: "width: 100%; display: flex; flex-direction: column; align-items: center;") do |form| %>
+        
+        <div class="sekcja-gorna">
+            <%= image_tag "basic.jpg", alt: "Auto" %>
+            
+            <div class="opis">
+                <h3>Dane techniczne:</h3>
+                <p>
+                    Marka:<br>
+                    <%= form.text_field :marka, style: "width: 90%; margin-bottom: 5px;" %>
+                    <br>
+                    Model:<br>
+                    <%= form.text_field :model, style: "width: 90%; margin-bottom: 5px;" %>
+                    <br>
+                    Rok produkcji:<br>
+                    <%= form.number_field :rok, style: "width: 90%;" %>
+                </p>
+            </div>
+        </div>
+
+        <div class="rejestracjaI">
+            <div class="niebieski">
+              PL
+            </div>
+            <div class="bialy">
+                <%= form.text_field :rejestracja, placeholder: "Numer Rejestracyjny", style: "border: none; font-size: 20pt; font-family: monospace; text-align: center; width: 100%; outline: none; font-weight: bold; text-transform: uppercase;" %>
+            </div>
+        </div>
+
+        <div class="notatka">
+            <h3>Wlasciciel pojazdu:</h3>
+            <p style="background: #f0f8ff; padding: 10px; border: 1px solid #ccc;">
+                <%= form.collection_select :klient_id, Klient.all, :id, :pelne_imie, { prompt: "Wybierz klienta z listy" }, { style: "width: 100%; padding: 5px; border: 1px solid #ccc;" } %>
+            </p>
+
+            <h3>Zatwierdzenie:</h3>
+            <div style="margin-top: 10px;">
+                <%= form.submit "Zapisz Pojazd", class: "przycisk" %>
+            </div>
+        </div>
+
+    <% end %>
+</div>

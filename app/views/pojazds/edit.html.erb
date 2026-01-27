@@ -1,0 +1,12 @@
+<% content_for :title, "Editing pojazd" %>
+
+<h1>Editing pojazd</h1>
+
+<%= render "form", pojazd: @pojazd %>
+
+<br>
+
+<div>
+  <%= link_to "Show this pojazd", @pojazd %> |
+  <%= link_to "Back to pojazds", pojazds_path %>
+</div>

@@ -1,0 +1,42 @@
+<%= form_with(model: pojazd) do |form| %>
+  <% if pojazd.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(pojazd.errors.count, "error") %> prohibited this pojazd from being saved:</h2>
+
+      <ul>
+        <% pojazd.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :marka, style: "display: block" %>
+    <%= form.text_field :marka %>
+  </div>
+
+  <div>
+    <%= form.label :model, style: "display: block" %>
+    <%= form.text_field :model %>
+  </div>
+
+  <div>
+    <%= form.label :rok, style: "display: block" %>
+    <%= form.number_field :rok %>
+  </div>
+
+  <div>
+    <%= form.label :rejestracja, style: "display: block" %>
+    <%= form.text_field :rejestracja %>
+  </div>
+
+  <div>
+    <%= form.label :klient_id, style: "display: block" %>
+    <%= form.text_field :klient_id %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

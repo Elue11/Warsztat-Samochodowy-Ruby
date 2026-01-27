@@ -1,0 +1,37 @@
+<%= form_with(model: klient) do |form| %>
+  <% if klient.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(klient.errors.count, "error") %> prohibited this klient from being saved:</h2>
+
+      <ul>
+        <% klient.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :imie, style: "display: block" %>
+    <%= form.text_field :imie %>
+  </div>
+
+  <div>
+    <%= form.label :nazwisko, style: "display: block" %>
+    <%= form.text_field :nazwisko %>
+  </div>
+
+  <div>
+    <%= form.label :telefon, style: "display: block" %>
+    <%= form.text_field :telefon %>
+  </div>
+
+  <div>
+    <%= form.label :email, style: "display: block" %>
+    <%= form.text_field :email %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

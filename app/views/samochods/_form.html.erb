@@ -1,0 +1,60 @@
+<%= form_with(model: samochod) do |form| %>
+  <% if samochod.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(samochod.errors.count, "error") %> prohibited this samochod from being saved:</h2>
+
+      <ul>
+        <% samochod.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div style="margin-bottom: 20px; border-bottom: 2px dashed #ccc; padding-bottom: 10px;">
+    <h3>Wybierz Pojazd do naprawy</h3>
+    <div>
+      <%= form.label :pojazd_id, "Wybierz pojazd" %>
+      <%= form.collection_select :pojazd_id, Pojazd.all, :id, :nazwa_wyswietlana, { prompt: "Wybierz pojazd z listy" }, { style: "padding: 10px; width: 100%;" } %>
+    </div>
+    
+    <div style="margin-top: 10px; font-size: 0.9em;">
+        Nie ma pojazdu? 
+        <%= link_to "Dodaj nowy pojazd do bazy", new_pojazd_path, target: "_blank", style: "color: #003399; font-weight: bold;" %>
+    </div>
+  </div>
+
+  <div>
+    <%= form.label :usterka, style: "display: block" %>
+    <%= form.textarea :usterka %>
+  </div>
+
+  <div>
+    <%= form.label :data_przyjecia, style: "display: block" %>
+    <%= form.date_field :data_przyjecia %>
+  </div>
+
+  <div>
+    <%= form.label :cena, style: "display: block" %>
+    <%= form.text_field :cena %>
+  </div>
+
+  <div>
+    <%= form.label :naprawiony, style: "display: block" %>
+    <%= form.checkbox :naprawiony %>
+  </div>
+
+  <div>
+    <%= form.label :odebrane, style: "display: block" %>
+    <%= form.checkbox :odebrane %>
+  </div>
+
+  <div>
+    <%= form.label :notatka, "Notatka mechanika" %>
+    <%= form.text_area :notatka %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

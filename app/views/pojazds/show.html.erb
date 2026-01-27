@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @pojazd %>
+
+<div>
+  <%= link_to "Edit this pojazd", edit_pojazd_path(@pojazd) %> |
+  <%= link_to "Back to pojazds", pojazds_path %>
+
+  <%= button_to "Destroy this pojazd", @pojazd, method: :delete %>
+</div>
